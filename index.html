@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>You're the best part of my 2026 ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink-50:#fff6fa;--pink-100:#ffe9f2;--pink-200:#ffd3e4;--pink-300:#ffb3d1;--pink-400:#ff8ab8;--pink-500:#ff5c9d;--pink-600:#e8447f;--ink:#5c2136;--ink-soft:#8a4c66}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Quicksand',system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff6fa 0%,#ffe9f2 45%,#ffe0ee 100%);background-attachment:fixed;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+.hearts-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg-heart{position:fixed;bottom:-60px;animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translateY(0) rotate(0deg) scale(1);opacity:0}12%{opacity:.65}85%{opacity:.45}100%{transform:translateY(-115vh) rotate(35deg) scale(1.1);opacity:0}}
+#balloonStage{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 28%,#fff9fc 0%,#ffe3ef 46%,#ffcfe3 100%);transition:opacity .9s ease,visibility .9s ease}
+#balloonStage.gone{opacity:0;visibility:hidden;pointer-events:none}
+.stage-hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stage-content{position:relative;display:grid;place-items:center;padding:24px;z-index:2}
+.stage-content>*{grid-area:1 / 1}
+.balloon-wrap{display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:floaty 4.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent;outline:none}
+@keyframes floaty{0%,100%{transform:translateY(-9px) rotate(-2deg)}50%{transform:translateY(9px) rotate(2deg)}}
+.balloon{position:relative;width:150px;height:186px;background:radial-gradient(circle at 34% 26%,#ffeaf3 0%,#ff9ec4 34%,#ff5c9d 74%,#e8447f 100%);border-radius:50% 50% 48% 48% / 58% 58% 42% 42%;box-shadow:inset -12px -20px 34px rgba(168,26,84,.28),inset 10px 12px 26px rgba(255,255,255,.35),0 16px 34px rgba(232,68,127,.32);margin-bottom:4px}
+.balloon::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #e8447f;filter:brightness(1.02)}
+.shine{position:absolute;top:19%;left:20%;width:34px;height:48px;border-radius:50%;background:rgba(255,255,255,.72);filter:blur(5px);transform:rotate(-22deg)}
+.string{margin-top:2px;opacity:.9}
+.tap-hint{margin:14px 0 0;font-size:.95rem;font-weight:600;letter-spacing:.06em;color:var(--pink-600);animation:pulseHint 1.7s ease-in-out infinite}
+@keyframes pulseHint{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+.balloon.boom{animation:boom .3s ease-out forwards}
+@keyframes boom{0%{transform:scale(1);opacity:1}45%{transform:scale(1.28);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.balloon-wrap.hide{opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}
+.particle{position:fixed;z-index:70;pointer-events:none;border-radius:50%;will-change:transform,opacity}
+.particle.heart{background:none!important;border-radius:0;line-height:1;color:var(--pink-500);text-shadow:0 2px 10px rgba(232,68,127,.35)}
+.pop-text{text-align:center;max-width:760px;opacity:0;transform:translateY(22px) scale(.96);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+.pop-text.show{opacity:1;transform:none}
+.pop-eyebrow{margin:0 0 10px;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
+.pop-text h2{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.1rem,7vw,4rem);line-height:1.08;margin:0 0 16px;color:var(--pink-600)}
+.pop-text h2 em{font-style:normal;position:relative;color:#c9245f}
+.pop-sub{margin:0;font-size:clamp(.95rem,2.6vw,1.15rem);color:var(--ink-soft);font-weight:500}
+#site{position:relative;z-index:1;opacity:0;transition:opacity 1.2s ease}
+#site.show{opacity:1}
+.section{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:86px 24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 24px 80px}
+.eyebrow{margin:0;font-size:.8rem;letter-spacing:.36em;text-transform:uppercase;font-weight:700;color:var(--pink-400)}
+.hero h1{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.5rem,8.5vw,5.4rem);line-height:1.04;margin:14px 0 20px;color:var(--pink-600)}
+.hero h1 span{display:inline-block;position:relative;color:#c9245f}
+.hero h1 span::after{content:'';position:absolute;left:-2%;right:-2%;bottom:.08em;height:.18em;border-radius:99px;background:linear-gradient(90deg,rgba(255,138,184,0),rgba(255,138,184,.75),rgba(255,138,184,0));z-index:-1}
+.hero-sub{margin:0;max-width:640px;font-size:clamp(1rem,2.7vw,1.2rem);line-height:1.75;color:var(--ink-soft);font-weight:500}
+.hero-heart{font-size:2rem;margin-top:26px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(.98)}}
+.scroll-cue{margin-top:40px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pink-400);font-weight:700;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(7px);opacity:1}}
+.sec-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,5.5vw,3.1rem);text-align:center;margin:0 0 10px;color:var(--pink-600)}
+.sec-sub{text-align:center;margin:0 auto 52px;max-width:560px;color:var(--ink-soft);font-size:1rem;line-height:1.7;font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 26px}
+.polaroid{margin:0;background:#fff;padding:12px 12px 14px;border-radius:8px;box-shadow:0 12px 30px rgba(232,68,127,.14),0 2px 6px rgba(92,33,54,.06);rotate:var(--r,0deg);transition:rotate .45s cubic-bezier(.2,.8,.3,1),transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .45s ease;will-change:transform}
+.polaroid:hover{rotate:0deg;transform:translateY(-10px) scale(1.035);box-shadow:0 24px 48px rgba(232,68,127,.28);z-index:3}
+.photo{position:relative;aspect-ratio:4 / 5;overflow:hidden;border-radius:4px;background:var(--pink-100)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.polaroid:hover .photo img{transform:scale(1.07)}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,182,213,.26),rgba(255,92,157,.14));pointer-events:none}
+.ph-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:2.6rem;color:#ff8ab8;background:linear-gradient(150deg,#ffe9f2,#ffd3e4)}
+.polaroid figcaption{font-family:'Dancing Script',cursive;font-size:1.18rem;font-weight:700;color:var(--ink-soft);text-align:center;margin-top:12px;line-height:1.3}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--pink-100);border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 10px 26px rgba(232,68,127,.10);transition:transform .4s cubic-bezier(.2,.8,.3,1),box-shadow .4s ease}
+.card:hover{transform:translateY(-7px);box-shadow:0 20px 40px rgba(232,68,127,.20)}
+.card .emoji{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:1.55rem;background:linear-gradient(150deg,var(--pink-100),var(--pink-200));margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:1.1rem;color:var(--pink-600);letter-spacing:.01em}
+.card p{margin:0;font-size:.95rem;line-height:1.7;color:var(--ink-soft);font-weight:500}
+.letter-wrap{display:grid;place-items:center}
+.letter{max-width:760px;width:100%;background:#fff;border-radius:26px;padding:clamp(28px,5vw,58px);box-shadow:0 22px 54px rgba(232,68,127,.16);border:1px solid var(--pink-100);position:relative}
+.letter::before{content:'❝';position:absolute;top:-8px;left:26px;font-family:Georgia,serif;font-size:5rem;line-height:1;color:var(--pink-200)}
+.letter .script{font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;color:var(--pink-600);margin:0 0 20px}
+.letter p{margin:0 0 18px;font-size:1rem;line-height:1.9;color:var(--ink-soft);font-weight:500}
+.letter .sign{font-family:'Dancing Script',cursive;font-size:1.55rem;font-weight:700;color:var(--pink-500);margin:26px 0 0;text-align:right}
+.footer{text-align:center;padding:70px 24px 90px;position:relative;z-index:1}
+.footer .big{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:700;color:var(--pink-600);margin:0 0 14px}
+.footer .small{margin:0;font-size:.86rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
+.tap-heart{position:fixed;z-index:99;pointer-events:none;font-size:20px;color:var(--pink-500);text-shadow:0 2px 10px rgba(232,68,127,.4);will-change:transform,opacity}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.gallery .polaroid:nth-child(4n+1){--r:-2.6deg}
+.gallery .polaroid:nth-child(4n+2){--r:2.2deg}
+.gallery .polaroid:nth-child(4n+3){--r:-1.2deg}
+.gallery .polaroid:nth-child(4n+4){--r:2.8deg}
+@media(max-width:560px){.section{padding:64px 18px}.balloon{width:126px;height:158px}.gallery{gap:26px 18px}.polaroid{padding:10px 10px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="locked">
+<div id="balloonStage">
+  <div class="stage-hearts" id="stageHearts"></div>
+  <div class="stage-content">
+    <div class="balloon-wrap" id="balloonWrap" role="button" tabindex="0" aria-label="Tap the balloon to pop it">
+      <div class="balloon" id="balloon"><span class="shine"></span></div>
+      <svg class="string" viewBox="0 0 20 92" width="20" height="92" aria-hidden="true"><path d="M10 0 C 24 22, -4 40, 10 58 C 22 74, 2 82, 10 92" stroke="#e8447f" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/></svg>
+      <p class="tap-hint">tap the balloon 🎈</p>
+    </div>
+    <div class="pop-text" id="popText">
+      <p class="pop-eyebrow">🎈 pop!</p>
+      <h2>You are the <em>best part</em><br>of my 2026</h2>
+      <p class="pop-sub">…and honestly, the best part of my whole life. All time. Always. ❤️</p>
+    </div>
+  </div>
+</div>
+<div class="hearts-layer" id="siteHearts"></div>
+<main id="site">
+  <section class="hero">
+    <p class="eyebrow">2026 · Our Little Story</p>
+    <h1>You are the <span>best part</span><br>of my 2026</h1>
+    <p class="hero-sub">And the best part of my life — all time, every time. Every memory here is just a tiny piece of how much you mean to me. 💗</p>
+    <div class="hero-heart">💖</div>
+    <div class="scroll-cue">scroll for our memories ↓</div>
+  </section>
+  <section class="section" id="memories">
+    <h2 class="sec-title reveal">Our Memories · 2026</h2>
+    <p class="sec-sub reveal">Little moments, big feelings. Every picture here is one of my favourite days.</p>
+    <div class="gallery">
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance01/600/750" alt="Memory 1" loading="lazy"></div><figcaption>The first hello ☕</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance02/600/750" alt="Memory 2" loading="lazy"></div><figcaption>That rainy evening 🌧️</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance03/600/750" alt="Memory 3" loading="lazy"></div><figcaption>Your terrible jokes 😂</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance04/600/750" alt="Memory 4" loading="lazy"></div><figcaption>3 a.m. talks 🌙</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance05/600/750" alt="Memory 5" loading="lazy"></div><figcaption>Our little adventure 🧳</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance06/600/750" alt="Memory 6" loading="lazy"></div><figcaption>Just us, doing nothing 🛋️</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance07/600/750" alt="Memory 7" loading="lazy"></div><figcaption>The photo you hate, I love 📸</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance08/600/750" alt="Memory 8" loading="lazy"></div><figcaption>Forever starts here ❤️</figcaption></figure>
+    </div>
+  </section>
+  <section class="section" id="reasons">
+    <h2 class="sec-title reveal">Why you're my best part</h2>
+    <p class="sec-sub reveal">I could write a hundred of these. Here are six that keep me smiling.</p>
+    <div class="cards">
+      <div class="card reveal"><span class="emoji">🌸</span><h3>Your laugh</h3><p>My favourite sound in the entire world. Even on my worst days, it fixes everything.</p></div>
+      <div class="card reveal"><span class="emoji">🤍</span><h3>Your hugs</h3><p>Home isn't a place for me anymore. It's the two seconds after you wrap your arms around me.</p></div>
+      <div class="card reveal"><span class="emoji">🌷</span><h3>Your kindness</h3><p>The way you care about people — quietly, without wanting credit. It makes me want to be better.</p></div>
+      <div class="card reveal"><span class="emoji">✨</span><h3>Your eyes</h3><p>I still get lost in them. Every single time. Even now, even after everything.</p></div>
+      <div class="card reveal"><span class="emoji">🫶</span><h3>Your patience</h3><p>You put up with my moods, my overthinking, my everything. Thank you for staying. Always.</p></div>
+      <div class="card reveal"><span class="emoji">💌</span><h3>Your “we”</h3><p>Every plan sounds better when it starts with “we”. 2026… and every year after that.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="letter-wrap"><div class="letter reveal">
+      <p class="script">My favourite person,</p>
+      <p>I don't know how 2026 got so lucky — but I do know that somewhere between the ordinary Tuesday nights and the way you steal my hoodies, you quietly became the best part of everything.</p>
+      <p>Thank you for the laughs that hurt my stomach, the hugs that fix bad days, and for choosing me on the days I wasn't the easiest to choose.</p>
+      <p>If life gives me a thousand more years, I'd still spend every single one of them looking for you. You're not just the best part of my 2026 — you're the best part of my life. All time.</p>
+      <p class="sign">— forever yours 💗</p>
+    </div></div>
+  </section>
+  <footer class="footer"><p class="big">2026 → ∞ · us</p><p class="small">made with ❤️ just for you</p></footer>
+</main>
+<script>
+const HEART_CHARS=['❤','♥','💗','✿','❥','💕'];
+const HEART_COLORS=['#ffc9dc','#ffb3d1','#ff8ab8','#ffd9e7','#ffa3c8'];
+function spawnFloatingHearts(container,count){
+  for(let i=0;i<count;i++){
+    const h=document.createElement('div');h.className='bg-heart';
+    h.textContent=HEART_CHARS[Math.floor(Math.random()*HEART_CHARS.length)];
+    h.style.left=(Math.random()*100)+'vw';h.style.fontSize=(10+Math.random()*20)+'px';
+    h.style.color=HEART_COLORS[Math.floor(Math.random()*HEART_COLORS.length)];
+    h.style.animationDuration=(11+Math.random()*16)+'s';h.style.animationDelay=(-Math.random()*26)+'s';
+    container.appendChild(h);
+  }
+}
+spawnFloatingHearts(document.getElementById('stageHearts'),18);
+spawnFloatingHearts(document.getElementById('siteHearts'),22);
+const stage=document.getElementById('balloonStage'),balloonWrap=document.getElementById('balloonWrap');
+const balloon=document.getElementById('balloon'),popText=document.getElementById('popText'),site=document.getElementById('site');
+let popped=false;
+balloonWrap.addEventListener('click',popBalloon);
+balloonWrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();popBalloon()}});
+function popBalloon(){
+  if(popped)return;popped=true;
+  const rect=balloon.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  balloon.classList.add('boom');burst(cx,cy);if(navigator.vibrate)navigator.vibrate(60);
+  setTimeout(()=>{balloonWrap.classList.add('hide');setTimeout(()=>{balloonWrap.style.display='none'},220);popText.classList.add('show')},190);
+  setTimeout(()=>{stage.classList.add('gone');site.classList.add('show')},2700);
+  setTimeout(()=>{stage.style.display='none';document.body.classList.remove('locked');startReveal()},3600);
+}
+function burst(cx,cy){
+  const heartPool=['❤','💖','💕','💗','✨','🌸','♥','🎉'],dotPool=['#ff5c9d','#ffb3d1','#ffd3e4','#e8447f','#ffffff','#ff8ab8'];
+  for(let i=0;i<54;i++){
+    const isHeart=i%2===0,p=document.createElement('div');p.className='particle'+(isHeart?' heart':'');
+    p.style.left=cx+'px';p.style.top=cy+'px';
+    if(isHeart){p.textContent=heartPool[Math.floor(Math.random()*heartPool.length)];p.style.fontSize=(12+Math.random()*18)+'px'}
+    else{const size=6+Math.random()*9;p.style.width=size+'px';p.style.height=size+'px';p.style.background=dotPool[Math.floor(Math.random()*dotPool.length)]}
+    document.body.appendChild(p);
+    const angle=Math.random()*Math.PI*2,dist=90+Math.random()*260,dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist+Math.random()*70,rot=(Math.random()-.5)*780;
+    const anim=p.animate([{transform:'translate(-50%,-50%) translate(0,0) scale(.3) rotate(0deg)',opacity:1},{transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) scale(1) rotate(${rot}deg)`,opacity:0}],{duration:850+Math.random()*700,easing:'cubic-bezier(.12,.72,.28,1)',fill:'forwards'});
+    anim.onfinish=()=>p.remove();
+  }
+}
+let revealStarted=false;
+function startReveal(){
+  if(revealStarted)return;revealStarted=true;
+  const items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('in'));return}
+  const io=new IntersectionObserver(entries=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){const el=entry.target,delay=Math.min(i*90,420);el.style.transitionDelay=delay+'ms';el.classList.add('in');io.unobserve(el)}})},{threshold:.14,rootMargin:'0px 0px -60px 0px'});
+  items.forEach(el=>io.observe(el));
+}
+document.addEventListener('click',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#balloonWrap'))return;spawnTapHeart(e.clientX,e.clientY)});
+document.addEventListener('touchstart',e=>{if(!site.classList.contains('show'))return;const t=e.touches[0];if(t)spawnTapHeart(t.clientX,t.clientY)},{passive:true});
+function spawnTapHeart(x,y){
+  const h=document.createElement('div');h.className='tap-heart';h.textContent=['❤','💗','💕','♥'][Math.floor(Math.random()*4)];
+  h.style.left=x+'px';h.style.top=y+'px';h.style.fontSize=(16+Math.random()*12)+'px';document.body.appendChild(h);
+  const driftX=(Math.random()-.5)*90,anim=h.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(-50%,-50%) translate(${driftX}px,-130px) scale(1.35)`,opacity:0}],{duration:1150,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  anim.onfinish=()=>h.remove();
+}
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('error',()=>{const box=document.createElement('div');box.className='ph-fallback';box.textContent='💗';img.replaceWith(box)}));
+</script>
+</body>
+</html>
