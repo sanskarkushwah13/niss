@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink-50:#fff6fa;--pink-100:#ffe9f2;--pink-200:#ffd3e4;--pink-300:#ffb3d1;--pink-400:#ff8ab8;--pink-500:#ff5c9d;--pink-600:#e8447f;--ink:#5c2136;--ink-soft:#8a4c66}
 *{box-sizing:border-box}
@@ -56,21 +56,35 @@ body.locked{overflow:hidden}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(7px);opacity:1}}
 .sec-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,5.5vw,3.1rem);text-align:center;margin:0 0 10px;color:var(--pink-600)}
 .sec-sub{text-align:center;margin:0 auto 52px;max-width:560px;color:var(--ink-soft);font-size:1rem;line-height:1.7;font-weight:500}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 26px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px 26px}
 .polaroid{margin:0;background:#fff;padding:12px 12px 14px;border-radius:8px;box-shadow:0 12px 30px rgba(232,68,127,.14),0 2px 6px rgba(92,33,54,.06);rotate:var(--r,0deg);transition:rotate .45s cubic-bezier(.2,.8,.3,1),transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .45s ease;will-change:transform}
 .polaroid:hover{rotate:0deg;transform:translateY(-10px) scale(1.035);box-shadow:0 24px 48px rgba(232,68,127,.28);z-index:3}
-.photo{position:relative;aspect-ratio:4 / 5;overflow:hidden;border-radius:4px;background:var(--pink-100)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.photo{position:relative;aspect-ratio:4 / 5;overflow:hidden;border-radius:4px;background:var(--pink-100);cursor:pointer}
+.photo.video-frame{cursor:default;background:#1c0d14}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.photo video{object-position:center center}
 .polaroid:hover .photo img{transform:scale(1.07)}
-.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,182,213,.26),rgba(255,92,157,.14));pointer-events:none}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,182,213,.16),rgba(255,92,157,.08));pointer-events:none}
+.photo.video-frame::after{display:none}
 .ph-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:2.6rem;color:#ff8ab8;background:linear-gradient(150deg,#ffe9f2,#ffd3e4)}
-.polaroid figcaption{font-family:'Dancing Script',cursive;font-size:1.18rem;font-weight:700;color:var(--ink-soft);text-align:center;margin-top:12px;line-height:1.3}
+.polaroid figcaption{font-family:'Dancing Script',cursive;font-size:1.22rem;font-weight:700;color:var(--ink-soft);text-align:center;margin-top:12px;line-height:1.3}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 .card{background:#fff;border:1px solid var(--pink-100);border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 10px 26px rgba(232,68,127,.10);transition:transform .4s cubic-bezier(.2,.8,.3,1),box-shadow .4s ease}
 .card:hover{transform:translateY(-7px);box-shadow:0 20px 40px rgba(232,68,127,.20)}
 .card .emoji{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:1.55rem;background:linear-gradient(150deg,var(--pink-100),var(--pink-200));margin-bottom:16px}
 .card h3{margin:0 0 10px;font-size:1.1rem;color:var(--pink-600);letter-spacing:.01em}
 .card p{margin:0;font-size:.95rem;line-height:1.7;color:var(--ink-soft);font-weight:500}
+.poem-wrap{display:grid;place-items:center}
+.poem-card{max-width:780px;width:100%;background:linear-gradient(180deg,#ffffff 0%,#fff9fc 100%);border-radius:28px;padding:clamp(30px,5.5vw,60px);box-shadow:0 22px 54px rgba(232,68,127,.16);border:1px solid var(--pink-200);position:relative;text-align:center}
+.poem-card::before,.poem-card::after{content:'✿';position:absolute;font-size:1.5rem;color:var(--pink-300)}
+.poem-card::before{top:18px;left:22px}
+.poem-card::after{bottom:18px;right:22px}
+.poem-kicker{margin:0 0 8px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
+.poem-title{font-family:'Noto Serif Devanagari',serif;font-weight:700;font-size:clamp(1.6rem,4.4vw,2.35rem);color:var(--pink-600);margin:0 0 28px;line-height:1.35}
+.poem-body{font-family:'Noto Serif Devanagari',serif;color:var(--ink);font-size:clamp(1.02rem,2.3vw,1.15rem);line-height:2.05;font-weight:500}
+.poem-stanza{margin:0 0 24px}
+.poem-stanza:last-of-type{margin-bottom:0}
+.poem-sign{font-family:'Noto Serif Devanagari',serif;font-weight:600;font-size:1.12rem;color:var(--pink-600);margin:28px 0 0;padding-top:18px;border-top:1px dashed var(--pink-200)}
 .letter-wrap{display:grid;place-items:center}
 .letter{max-width:760px;width:100%;background:#fff;border-radius:26px;padding:clamp(28px,5vw,58px);box-shadow:0 22px 54px rgba(232,68,127,.16);border:1px solid var(--pink-100);position:relative}
 .letter::before{content:'❝';position:absolute;top:-8px;left:26px;font-family:Georgia,serif;font-size:5rem;line-height:1;color:var(--pink-200)}
@@ -81,13 +95,19 @@ body.locked{overflow:hidden}
 .footer .big{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:700;color:var(--pink-600);margin:0 0 14px}
 .footer .small{margin:0;font-size:.86rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
 .tap-heart{position:fixed;z-index:99;pointer-events:none;font-size:20px;color:var(--pink-500);text-shadow:0 2px 10px rgba(232,68,127,.4);will-change:transform,opacity}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(46,14,26,.84);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox-inner{position:relative;max-width:92vw;max-height:90vh;display:flex;flex-direction:column;align-items:center}
+.lightbox-inner img{max-width:90vw;max-height:78vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);object-fit:contain;background:#fff}
+.lightbox-caption{margin:14px 0 0;font-family:'Dancing Script',cursive;font-size:1.5rem;color:#ffe9f2;text-align:center}
+.lightbox-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;color:var(--pink-600);font-size:1.3rem;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.3,1)}
 .reveal.in{opacity:1;transform:none}
-.gallery .polaroid:nth-child(4n+1){--r:-2.6deg}
-.gallery .polaroid:nth-child(4n+2){--r:2.2deg}
+.gallery .polaroid:nth-child(4n+1){--r:-2.4deg}
+.gallery .polaroid:nth-child(4n+2){--r:2.1deg}
 .gallery .polaroid:nth-child(4n+3){--r:-1.2deg}
-.gallery .polaroid:nth-child(4n+4){--r:2.8deg}
-@media(max-width:560px){.section{padding:64px 18px}.balloon{width:126px;height:158px}.gallery{gap:26px 18px}.polaroid{padding:10px 10px 12px}}
+.gallery .polaroid:nth-child(4n+4){--r:2.5deg}
+@media(max-width:560px){.section{padding:64px 18px}.balloon{width:126px;height:158px}.gallery{gap:26px 18px}.polaroid{padding:10px 10px 12px}.poem-body{line-height:1.95}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -118,16 +138,82 @@ body.locked{overflow:hidden}
   </section>
   <section class="section" id="memories">
     <h2 class="sec-title reveal">Our Memories · 2026</h2>
-    <p class="sec-sub reveal">Little moments, big feelings. Every picture here is one of my favourite days.</p>
+    <p class="sec-sub reveal">Little moments, big feelings. Tap any photo to open it full-screen — every frame here is one of my favourite days.</p>
     <div class="gallery">
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance01/600/750" alt="Memory 1" loading="lazy"></div><figcaption>The first hello ☕</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance02/600/750" alt="Memory 2" loading="lazy"></div><figcaption>That rainy evening 🌧️</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance03/600/750" alt="Memory 3" loading="lazy"></div><figcaption>Your terrible jokes 😂</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance04/600/750" alt="Memory 4" loading="lazy"></div><figcaption>3 a.m. talks 🌙</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance05/600/750" alt="Memory 5" loading="lazy"></div><figcaption>Our little adventure 🧳</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance06/600/750" alt="Memory 6" loading="lazy"></div><figcaption>Just us, doing nothing 🛋️</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance07/600/750" alt="Memory 7" loading="lazy"></div><figcaption>The photo you hate, I love 📸</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="https://picsum.photos/seed/romance08/600/750" alt="Memory 8" loading="lazy"></div><figcaption>Forever starts here ❤️</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/01-autumn-tree.jpg" alt="Golden sunlight by the tree" loading="lazy"></div><figcaption>Golden light &amp; quiet smiles 🍂</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/02-grass-flower.jpg" alt="Resting in your lap on the grass" loading="lazy"></div><figcaption>Tiny flower, safest lap 🌼</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/03-goofy-glasses.jpg" alt="Cute goofy expression" loading="lazy"></div><figcaption>Your cutest funny faces 🤓</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/04-pine-forest-selfie.jpg" alt="Selfie in the pine forest" loading="lazy"></div><figcaption>Us under the tall pines 🌲</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/05-pahalgam-mountains.jpg" alt="Pahalgam mountains view" loading="lazy"></div><figcaption>Pahalgam peaks &amp; your silhouette 🏔️</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/06-mustard-fields.jpg" alt="Standing in yellow mustard fields" loading="lazy"></div><figcaption>Sunlit sarson &amp; a flower in your hair 🌻</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/07-sleepy-blanket.jpg" alt="Sleeping peacefully in a cozy blanket" loading="lazy"></div><figcaption>Peaceful naps in your blanket 🧸</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/08-turquoise-lake.jpg" alt="Together by the turquoise mountain lake" loading="lazy"></div><figcaption>By the endless blue water 💙</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/09-starry-night.jpg" alt="Under a starry sky and mountains" loading="lazy"></div><figcaption>Under a million mountain stars ✨</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/10-glacial-lake-trek.jpg" alt="Trekking beside the emerald lake" loading="lazy"></div><figcaption>Every trail feels effortless with you 🥾</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/11-gurudwara-prayer.jpg" alt="Together at the Gurudwara" loading="lazy"></div><figcaption>Praying for us, always 🙏💛</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/12-candid-smile.jpg" alt="Sweet candid moment indoors" loading="lazy"></div><figcaption>Caught in an everyday moment 📸</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/13-misty-ridge.jpg" alt="Sitting side by side facing misty hills" loading="lazy"></div><figcaption>Side by side in the mountain mist 🌫️</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/14-pine-trail.jpg" alt="Walking the forest trail" loading="lazy"></div><figcaption>Chasing trails through the woods 🌿</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo video-frame"><video src="media/15-mountain-ride.mp4" controls playsinline preload="metadata"></video></div><figcaption>High-altitude rides &amp; mountain goats 🏍️🐐</figcaption></figure>
+    </div>
+  </section>
+  <section class="section" id="poem">
+    <div class="poem-wrap">
+      <article class="poem-card reveal">
+        <p class="poem-kicker">ये सारे पल तुम्हारे हैं, मेरे हैं</p>
+        <h2 class="poem-title">हर तस्वीर में तुम, हर सफ़र में हम</h2>
+        <div class="poem-body">
+          <p class="poem-stanza">
+            सुनहरी धूप में, पेड़ों की छांव तले,<br>
+            चश्मे के पीछे से जब तुम मुस्कुराती हो,<br>
+            ठहर सा जाता है सारा ज़माना वहीं,<br>
+            जब हवा में ज़ुल्फ़ें यूँ ही लहराती हो।
+          </p>
+          <p class="poem-stanza">
+            कभी हरी घास पर नन्हा सा फूल लिए,<br>
+            मेरा सिर गोद में रखकर हँसाती हो,<br>
+            तो कभी मासूम सी हैरानी के बहाने,<br>
+            वो प्यारे-प्यारे से मुँह बनाती हो।
+          </p>
+          <p class="poem-stanza">
+            सरसों के पीले समंदर में खड़ी हो जब,<br>
+            कान के पीछे वो छोटा सा फूल सजाए,<br>
+            लगता है वादियों ने भी रंग चुराया है,<br>
+            बस तेरी सादगी पर ही दिल अटक जाए।
+          </p>
+          <p class="poem-stanza">
+            पहलगाम की बर्फ़ीली चोटियों के सामने,<br>
+            देवदार के घने जंगलों के बीच कहीं,<br>
+            नीली झीलों का पानी भी फीका लगे,<br>
+            जब हाथ में हाथ हो और तू मेरे पास यहीं।
+          </p>
+          <p class="poem-stanza">
+            पहाड़ों की सड़क पर बाइक की वो रफ़्तार,<br>
+            शीशे में दिखती तेरी हँसी और बकरियों का रेला,<br>
+            मस्ती, हवा, और वो बेफ़िक्र सा साथ हमारा,<br>
+            हर मोड़ पर बनता गया यादों का मेला।
+          </p>
+          <p class="poem-stanza">
+            गुरुद्वारे में पीला रुमाल सिर पर बांधे,<br>
+            माँगा था रब से बस यही साथ हमेशा,<br>
+            और तारों से सजे उस आसमान के नीचे,<br>
+            तू खड़ी थी जैसे रात का सबसे प्यारा संदेसा।
+          </p>
+          <p class="poem-stanza">
+            सफ़र की थकान के बाद कोहरे की चादर में,<br>
+            पत्थर की दीवार पर जब साथ बैठे थे हम,<br>
+            ख़ामोशी ने भी कह दीं वो सारी बातें,<br>
+            जो लफ़्ज़ों में न सिमट सकीं कभी, न कम।
+          </p>
+          <p class="poem-stanza">
+            और जब सुकून से कंबल में लिपटी सोती हो तुम,<br>
+            लगता है सारी दुनिया की शांति यहीं सो गई,<br>
+            ये तस्वीरें सिर्फ़ काग़ज़ या स्क्रीन के टुकड़े नहीं,<br>
+            ये वो ज़िंदगी है जो तुझसे मिलकर मेरी हो गई।
+          </p>
+        </div>
+        <p class="poem-sign">ये सारे पल तुम्हारे हैं, ये सारे पल मेरे हैं — हमेशा के लिए ❤️‍🩹</p>
+      </article>
     </div>
   </section>
   <section class="section" id="reasons">
@@ -145,7 +231,7 @@ body.locked{overflow:hidden}
   <section class="section">
     <div class="letter-wrap"><div class="letter reveal">
       <p class="script">My favourite person,</p>
-      <p>I don't know how 2026 got so lucky — but I do know that somewhere between the ordinary Tuesday nights and the way you steal my hoodies, you quietly became the best part of everything.</p>
+      <p>I don't know how 2026 got so lucky — but I do know that somewhere between the ordinary Tuesday nights and the mountain roads we rode together, you quietly became the best part of everything.</p>
       <p>Thank you for the laughs that hurt my stomach, the hugs that fix bad days, and for choosing me on the days I wasn't the easiest to choose.</p>
       <p>If life gives me a thousand more years, I'd still spend every single one of them looking for you. You're not just the best part of my 2026 — you're the best part of my life. All time.</p>
       <p class="sign">— forever yours 💗</p>
@@ -153,6 +239,13 @@ body.locked{overflow:hidden}
   </section>
   <footer class="footer"><p class="big">2026 → ∞ · us</p><p class="small">made with ❤️ just for you</p></footer>
 </main>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCap"></p>
+  </div>
+</div>
 <script>
 const HEART_CHARS=['❤','♥','💗','✿','❥','💕'];
 const HEART_COLORS=['#ffc9dc','#ffb3d1','#ff8ab8','#ffd9e7','#ffa3c8'];
@@ -202,15 +295,31 @@ function startReveal(){
   const io=new IntersectionObserver(entries=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){const el=entry.target,delay=Math.min(i*90,420);el.style.transitionDelay=delay+'ms';el.classList.add('in');io.unobserve(el)}})},{threshold:.14,rootMargin:'0px 0px -60px 0px'});
   items.forEach(el=>io.observe(el));
 }
-document.addEventListener('click',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#balloonWrap'))return;spawnTapHeart(e.clientX,e.clientY)});
-document.addEventListener('touchstart',e=>{if(!site.classList.contains('show'))return;const t=e.touches[0];if(t)spawnTapHeart(t.clientX,t.clientY)},{passive:true});
+document.addEventListener('click',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#balloonWrap,#lightbox,.video-frame'))return;spawnTapHeart(e.clientX,e.clientY)});
+document.addEventListener('touchstart',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#lightbox,.video-frame'))return;const t=e.touches[0];if(t)spawnTapHeart(t.clientX,t.clientY)},{passive:true});
 function spawnTapHeart(x,y){
   const h=document.createElement('div');h.className='tap-heart';h.textContent=['❤','💗','💕','♥'][Math.floor(Math.random()*4)];
   h.style.left=x+'px';h.style.top=y+'px';h.style.fontSize=(16+Math.random()*12)+'px';document.body.appendChild(h);
   const driftX=(Math.random()-.5)*90,anim=h.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(-50%,-50%) translate(${driftX}px,-130px) scale(1.35)`,opacity:0}],{duration:1150,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
   anim.onfinish=()=>h.remove();
 }
-document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('error',()=>{const box=document.createElement('div');box.className='ph-fallback';box.textContent='💗';img.replaceWith(box)}));
+const lightbox=document.getElementById('lightbox'),lightboxImg=document.getElementById('lightboxImg'),lightboxCap=document.getElementById('lightboxCap'),lightboxClose=document.getElementById('lightboxClose');
+document.querySelectorAll('.polaroid').forEach(fig=>{
+  const img=fig.querySelector('.photo img');
+  if(!img)return;
+  img.addEventListener('error',()=>{const box=document.createElement('div');box.className='ph-fallback';box.textContent='💗';img.replaceWith(box)});
+  fig.querySelector('.photo').addEventListener('click',()=>{
+    lightboxImg.src=img.src;
+    lightboxImg.alt=img.alt;
+    lightboxCap.textContent=fig.querySelector('figcaption')?.textContent||'';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden','false');
+  });
+});
+function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImg.src=''}
+lightboxClose.addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('open'))closeLightbox()});
 </script>
 </body>
 </html>
