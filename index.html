@@ -92,6 +92,12 @@ body.locked{overflow:hidden}
 .letter p{margin:0 0 18px;font-size:1.01rem;line-height:1.9;color:var(--ink-soft);font-weight:500}
 .letter strong{color:var(--ink);font-weight:700}
 .letter .sign{font-family:'Dancing Script',cursive;font-size:1.55rem;font-weight:700;color:var(--pink-500);margin:26px 0 0;text-align:right}
+.lang-switch{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:var(--pink-100);border:1px solid var(--pink-200);margin:0 auto 22px}
+.letter .lang-switch{display:flex;width:fit-content;margin:0 0 22px auto}
+.lang-btn{border:none;background:transparent;color:var(--ink-soft);font-family:inherit;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.lang-btn.active{background:#fff;color:var(--pink-600);box-shadow:0 2px 8px rgba(232,68,127,.18)}
+[data-lang-panel]{display:none}
+[data-lang-panel].active{display:block}
 .footer{text-align:center;padding:70px 24px 110px;position:relative;z-index:1}
 .footer .big{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:700;color:var(--pink-600);margin:0 0 14px}
 .footer .small{margin:0;font-size:.86rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
@@ -198,41 +204,84 @@ body.locked{overflow:hidden}
   <section class="section" id="poem">
     <div class="poem-wrap">
       <article class="poem-card reveal">
-        <p class="poem-kicker">These moments are yours, these moments are mine</p>
-        <h2 class="poem-title">Every Frame of Us</h2>
-        <div class="poem-body">
-          <p class="poem-stanza">
-            Beneath golden branches where autumn light falls,<br>
-            You smile through your glasses and quiet the world,<br>
-            Or sit on green grass with a tiny white bloom,<br>
-            While all of my worries sit gently unfurled.
-          </p>
-          <p class="poem-stanza">
-            Your funny expressions, your sudden surprise,<br>
-            And standing in oceans of bright yellow gold,<br>
-            A flower tucked softly beside your dark hair —<br>
-            A beauty too simple and pure to be told.
-          </p>
-          <p class="poem-stanza">
-            Past Pahalgam valleys and snow-dusted peaks,<br>
-            Through tall quiet pines and beside glacial blue,<br>
-            Even mountains look smaller, and waters look pale,<br>
-            Whenever I’m walking that trail next to you.
-          </p>
-          <p class="poem-stanza">
-            That bike on the high road, the wind in our ears,<br>
-            Your laugh in the mirror as goats crossed the lane,<br>
-            Two scarves tied in yellow in silent warm prayer,<br>
-            To keep us together through sunshine and rain.
-          </p>
-          <p class="poem-stanza">
-            Under night skies stitched softly with millions of stars,<br>
-            Or wrapped in the mist on an old wall of stone,<br>
-            Even curled in your blanket, asleep in the calm,<br>
-            You became the one place that my heart calls its own.
-          </p>
+        <div class="lang-switch" aria-label="Choose poem language">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="hi">Hinglish 💗</button>
         </div>
-        <p class="poem-sign">All these photos are yours, all these memories are ours — forever ❤️‍🩹</p>
+        <div data-lang-panel="en" class="active">
+          <p class="poem-kicker">These moments are yours, these moments are mine</p>
+          <h2 class="poem-title">Every Frame of Us</h2>
+          <div class="poem-body">
+            <p class="poem-stanza">
+              Beneath golden branches where autumn light falls,<br>
+              You smile through your glasses and quiet the world,<br>
+              Or sit on green grass with a tiny white bloom,<br>
+              While all of my worries sit gently unfurled.
+            </p>
+            <p class="poem-stanza">
+              Your funny expressions, your sudden surprise,<br>
+              And standing in oceans of bright yellow gold,<br>
+              A flower tucked softly beside your dark hair —<br>
+              A beauty too simple and pure to be told.
+            </p>
+            <p class="poem-stanza">
+              Past Pahalgam valleys and snow-dusted peaks,<br>
+              Through tall quiet pines and beside glacial blue,<br>
+              Even mountains look smaller, and waters look pale,<br>
+              Whenever I’m walking that trail next to you.
+            </p>
+            <p class="poem-stanza">
+              That bike on the high road, the wind in our ears,<br>
+              Your laugh in the mirror as goats crossed the lane,<br>
+              Two scarves tied in yellow in silent warm prayer,<br>
+              To keep us together through sunshine and rain.
+            </p>
+            <p class="poem-stanza">
+              Under night skies stitched softly with millions of stars,<br>
+              Or wrapped in the mist on an old wall of stone,<br>
+              Even curled in your blanket, asleep in the calm,<br>
+              You became the one place that my heart calls its own.
+            </p>
+          </div>
+          <p class="poem-sign">All these photos are yours, all these memories are ours — forever ❤️‍🩹</p>
+        </div>
+        <div data-lang-panel="hi">
+          <p class="poem-kicker">Yeh saare pal tumhare hain, yeh saare pal mere hain</p>
+          <h2 class="poem-title">Har Tasveer Mein Hum</h2>
+          <div class="poem-body">
+            <p class="poem-stanza">
+              Sunehri dhoop mein, pedon ki chhaaon tale,<br>
+              Chashme ke peeche se jab tum muskurati ho,<br>
+              Ya hari ghaas par ek chhota sa phool liye,<br>
+              Mere saare dard dheere se bhulaati ho.
+            </p>
+            <p class="poem-stanza">
+              Woh tumhare cute funny faces aur pyaari si hairaani,<br>
+              Aur sarson ke peele samandar mein khadi ho jab,<br>
+              Kaan ke peeche ek chhota sa phool sajaaye —<br>
+              Lagta hai saari waadiyaan khoobsurat hain tumse hi ab.
+            </p>
+            <p class="poem-stanza">
+              Pahalgam ki waadiyon aur barfeeli chotiyon ke paar,<br>
+              Devdar ke jangalon aur neeli jheelon ke paas kahin,<br>
+              Pahaad bhi chhote lagein aur paani bhi feeka lage,<br>
+              Jab main chal raha hoon har raaste par tumhare saath yahin.
+            </p>
+            <p class="poem-stanza">
+              Oonche pahaadon par bike ki woh tez hawa,<br>
+              Sheeshe mein tumhari hansi aur bakriyon ka woh raasta,<br>
+              Sir par peela rumaal baandh ke maangi thi jo dua,<br>
+              Ki dhoop ho ya baarish, bana rahe hamesha hamara waasta.
+            </p>
+            <p class="poem-stanza">
+              Taaron se bhare aasmaan ke neeche raat ko,<br>
+              Ya kohre mein lipat kar patthar ki deewar par saath,<br>
+              Aur blanket mein sukoon se soti hui tum —<br>
+              Ban gayi ho woh jagah jahan thaharti hai mere dil ki har baat.
+            </p>
+          </div>
+          <p class="poem-sign">Yeh saari photos tumhari hain, yeh saari yaadein hamari hain — hamesha ke liye ❤️‍🩹</p>
+        </div>
       </article>
     </div>
   </section>
@@ -250,13 +299,28 @@ body.locked{overflow:hidden}
   </section>
   <section class="section" id="letter">
     <div class="letter-wrap"><div class="letter reveal">
-      <p class="script">My favourite soul,</p>
-      <p>Look at all these photos — every single one is so lovely. They are our old memories from Kashmir and the mountains, and honestly, I don't even have the words to describe what we have between us, how good we are together, and how much you mean to me.</p>
-      <p>As 2026 comes to an end — whatever good or bad happened this year, I honestly have no idea — <strong>you are the best thing that ever happened to me in 2026</strong>, making this the best year of my life. And I truly hope this year felt just as special for you too. So before it ends, a heartfelt thank you and gratitude is long overdue, just to tell you how much I love you — so, so much.</p>
-      <p>Please always be that same wonderful, great soul that you are with me — not only out of love, but because you truly <em>understand</em> me. Through whatever I do and whatever I don't, you forgive my childish mistakes, understand my heart, and stay right there with me. I know I make a lot of mistakes, and you know that too — I can't learn everything all at once.</p>
-      <p>We fight sometimes, and honestly, that's actually the good part, isn't it? Because that's what really matters — the fact that we argue, care, and find our way back to each other. Having that between us means we are real, and we matter to each other.</p>
-      <p>From the bottom of my heart, there is still so much I want to share with you. Whatever happens, we just have to work through things together, hand in hand. I always have so much to tell you… <em>and I truly hope everything falls into place for us.</em></p>
-      <p class="sign">— always &amp; forever yours 💗</p>
+      <div class="lang-switch" aria-label="Choose letter language">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="hi">Hinglish 💗</button>
+      </div>
+      <div data-lang-panel="en" class="active">
+        <p class="script">My favourite soul,</p>
+        <p>Look at all these photos — every single one is so lovely. They are our old memories from Kashmir and the mountains, and honestly, I don't even have the words to describe what we have between us, how good we are together, and how much you mean to me.</p>
+        <p>As 2026 comes to an end — whatever good or bad happened this year, I honestly have no idea — <strong>you are the best thing that ever happened to me in 2026</strong>, making this the best year of my life. And I truly hope this year felt just as special for you too. So before it ends, a heartfelt thank you and gratitude is long overdue, just to tell you how much I love you — so, so much.</p>
+        <p>Please always be that same wonderful, great soul that you are with me — not only out of love, but because you truly <em>understand</em> me. Through whatever I do and whatever I don't, you forgive my childish mistakes, understand my heart, and stay right there with me. I know I make a lot of mistakes, and you know that too — I can't learn everything all at once.</p>
+        <p>We fight sometimes, and honestly, that's actually the good part, isn't it? Because that's what really matters — the fact that we argue, care, and find our way back to each other. Having that between us means we are real, and we matter to each other.</p>
+        <p>From the bottom of my heart, there is still so much I want to share with you. Whatever happens, we just have to work through things together, hand in hand. I always have so much to tell you… <em>and I truly hope everything falls into place for us.</em></p>
+        <p class="sign">— always &amp; forever yours 💗</p>
+      </div>
+      <div data-lang-panel="hi">
+        <p class="script">Meri favourite soul,</p>
+        <p>Yeh saari photos dekho — har ek photo kitni pyaari hai. Yeh hamari Kashmir aur pahadon ki purani yaadein hain, aur sach bataun toh mere paas words hi nahi hain yeh batane ke liye ki hamare beech kya hai, hum saath mein kitne achhe lagte hain, aur tum meri life mein kitni important ho.</p>
+        <p>Ab jab 2026 khatam hone ko hai — is saal kya achha hua, kya bura hua, mujhe sach mein kuch idea nahi — par <strong>2026 mein mere saath jo sabse best cheez hui, woh tum ho</strong>, aur isi wajah se yeh meri life ka sabse best year ban gaya. Aur main dil se hope karta hoon ki tumhare liye bhi yeh saal utna hi special raha ho. Isliye is saal ke jaane se pehle, dil se ek thank you aur gratitude toh banta hai — bas yeh batane ke liye ki main tumse kitna pyaar karta hoon… bahut, bahut zyada.</p>
+        <p>Please mere saath hamesha waisi hi wonderful aur great soul banke rehna jaisi tum ho — sirf pyaar ki wajah se nahi, balki isliye kyunki tum mujhe sach mein <em>samajhti</em> ho. Main kya karta hoon, kya nahi karta, meri har bachkani galti ko maaf karke, mere dil ko samajh ke, tum phir bhi mere saath khadi rehti ho. Mujhe pata hai main bahut galtiyan karta hoon, aur yeh tumhe bhi pata hai — main sab kuch ek saath nahi seekh sakta.</p>
+        <p>Kabhi-kabhi hamari ladai bhi hoti hai, aur sach kahun toh yahi sabse achhi baat hai, hai na? Kyunki yahi cheez sabse zyada matter karti hai — ki hum ladte hain, par phir bhi ek-doosre ki care karte hain aur wapas ek-doosre ke paas aa jaate hain. Hamare beech yeh sab hona is baat ka saboot hai ki hum real hain, aur hum dono ek-doosre ke liye bahut matter karte hain.</p>
+        <p>Dil ki gehraiyon se, abhi bhi bahut kuch hai jo main tumhe batana chahta hoon, tumhare saath share karna chahta hoon. Chahe kuch bhi ho, humein bas ek-doosre ka haath thaam ke saath milkar har cheez par kaam karna hai. Mere paas hamesha tumhe kehne ke liye bahut kuch hota hai… <em>aur main sach mein hope karta hoon ki hamare liye sab kuch bahut achhe se set ho jaaye.</em></p>
+        <p class="sign">— always &amp; forever yours 💗</p>
+      </div>
     </div></div>
   </section>
   <footer class="footer"><p class="big">2026 → ∞ · us</p><p class="small">made with ❤️ just for you</p></footer>
@@ -484,6 +548,15 @@ shareCopy.addEventListener('click',async()=>{
   const text=herNotes.map(n=>'• '+n).join('\n');
   try{await navigator.clipboard.writeText(text);shareStatus.textContent='Copied! Paste and send it to me anytime 💗'}
   catch{shareStatus.textContent='Select your message above to copy it 💗'}
+});
+document.querySelectorAll('.lang-switch').forEach(sw=>{
+  sw.addEventListener('click',e=>{
+    const btn=e.target.closest('.lang-btn');
+    if(!btn)return;
+    const lang=btn.dataset.lang,card=sw.parentElement;
+    sw.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    card.querySelectorAll('[data-lang-panel]').forEach(p=>p.classList.toggle('active',p.dataset.langPanel===lang));
+  });
 });
 </script>
 </body>
