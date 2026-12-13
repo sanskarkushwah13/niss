@@ -7,12 +7,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink-50:#fff6fa;--pink-100:#ffe9f2;--pink-200:#ffd3e4;--pink-300:#ffb3d1;--pink-400:#ff8ab8;--pink-500:#ff5c9d;--pink-600:#e8447f;--ink:#5c2136;--ink-soft:#8a4c66}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Quicksand','Noto Sans Devanagari',system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff6fa 0%,#ffe9f2 45%,#ffe0ee 100%);background-attachment:fixed;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Quicksand',system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff6fa 0%,#ffe9f2 45%,#ffe0ee 100%);background-attachment:fixed;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
 .hearts-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .bg-heart{position:fixed;bottom:-60px;animation:rise linear infinite;will-change:transform}
@@ -49,13 +49,13 @@ body.locked{overflow:hidden}
 .hero h1{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.5rem,8.5vw,5.4rem);line-height:1.04;margin:14px 0 20px;color:var(--pink-600)}
 .hero h1 span{display:inline-block;position:relative;color:#c9245f}
 .hero h1 span::after{content:'';position:absolute;left:-2%;right:-2%;bottom:.08em;height:.18em;border-radius:99px;background:linear-gradient(90deg,rgba(255,138,184,0),rgba(255,138,184,.75),rgba(255,138,184,0));z-index:-1}
-.hero-sub{margin:0;max-width:640px;font-size:clamp(1rem,2.7vw,1.2rem);line-height:1.75;color:var(--ink-soft);font-weight:500}
+.hero-sub{margin:0;max-width:650px;font-size:clamp(1rem,2.7vw,1.2rem);line-height:1.75;color:var(--ink-soft);font-weight:500}
 .hero-heart{font-size:2rem;margin-top:26px;animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(.98)}}
 .scroll-cue{margin-top:40px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pink-400);font-weight:700;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(7px);opacity:1}}
 .sec-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,5.5vw,3.1rem);text-align:center;margin:0 0 10px;color:var(--pink-600)}
-.sec-sub{text-align:center;margin:0 auto 52px;max-width:560px;color:var(--ink-soft);font-size:1rem;line-height:1.7;font-weight:500}
+.sec-sub{text-align:center;margin:0 auto 52px;max-width:580px;color:var(--ink-soft);font-size:1rem;line-height:1.7;font-weight:500}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px 26px}
 .polaroid{margin:0;background:#fff;padding:12px 12px 14px;border-radius:8px;box-shadow:0 12px 30px rgba(232,68,127,.14),0 2px 6px rgba(92,33,54,.06);rotate:var(--r,0deg);transition:rotate .45s cubic-bezier(.2,.8,.3,1),transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .45s ease;will-change:transform}
 .polaroid:hover{rotate:0deg;transform:translateY(-10px) scale(1.035);box-shadow:0 24px 48px rgba(232,68,127,.28);z-index:3}
@@ -80,18 +80,19 @@ body.locked{overflow:hidden}
 .poem-card::before{top:18px;left:22px}
 .poem-card::after{bottom:18px;right:22px}
 .poem-kicker{margin:0 0 8px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
-.poem-title{font-family:'Noto Serif Devanagari',serif;font-weight:700;font-size:clamp(1.6rem,4.4vw,2.35rem);color:var(--pink-600);margin:0 0 28px;line-height:1.35}
-.poem-body{font-family:'Noto Serif Devanagari',serif;color:var(--ink);font-size:clamp(1.02rem,2.3vw,1.15rem);line-height:2.05;font-weight:500}
+.poem-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,5vw,3rem);color:var(--pink-600);margin:0 0 28px;line-height:1.2}
+.poem-body{font-family:'Playfair Display',Georgia,serif;color:var(--ink);font-size:clamp(1.02rem,2.3vw,1.15rem);line-height:1.95;font-weight:500}
 .poem-stanza{margin:0 0 24px}
 .poem-stanza:last-of-type{margin-bottom:0}
-.poem-sign{font-family:'Noto Serif Devanagari',serif;font-weight:600;font-size:1.12rem;color:var(--pink-600);margin:28px 0 0;padding-top:18px;border-top:1px dashed var(--pink-200)}
+.poem-sign{font-family:'Dancing Script',cursive;font-weight:700;font-size:1.45rem;color:var(--pink-600);margin:28px 0 0;padding-top:18px;border-top:1px dashed var(--pink-200)}
 .letter-wrap{display:grid;place-items:center}
 .letter{max-width:760px;width:100%;background:#fff;border-radius:26px;padding:clamp(28px,5vw,58px);box-shadow:0 22px 54px rgba(232,68,127,.16);border:1px solid var(--pink-100);position:relative}
 .letter::before{content:'❝';position:absolute;top:-8px;left:26px;font-family:Georgia,serif;font-size:5rem;line-height:1;color:var(--pink-200)}
 .letter .script{font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;color:var(--pink-600);margin:0 0 20px}
-.letter p{margin:0 0 18px;font-size:1rem;line-height:1.9;color:var(--ink-soft);font-weight:500}
+.letter p{margin:0 0 18px;font-size:1.01rem;line-height:1.9;color:var(--ink-soft);font-weight:500}
+.letter strong{color:var(--ink);font-weight:700}
 .letter .sign{font-family:'Dancing Script',cursive;font-size:1.55rem;font-weight:700;color:var(--pink-500);margin:26px 0 0;text-align:right}
-.footer{text-align:center;padding:70px 24px 90px;position:relative;z-index:1}
+.footer{text-align:center;padding:70px 24px 110px;position:relative;z-index:1}
 .footer .big{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:700;color:var(--pink-600);margin:0 0 14px}
 .footer .small{margin:0;font-size:.86rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-400);font-weight:700}
 .tap-heart{position:fixed;z-index:99;pointer-events:none;font-size:20px;color:var(--pink-500);text-shadow:0 2px 10px rgba(232,68,127,.4);will-change:transform,opacity}
@@ -101,13 +102,50 @@ body.locked{overflow:hidden}
 .lightbox-inner img{max-width:90vw;max-height:78vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);object-fit:contain;background:#fff}
 .lightbox-caption{margin:14px 0 0;font-family:'Dancing Script',cursive;font-size:1.5rem;color:#ffe9f2;text-align:center}
 .lightbox-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;color:var(--pink-600);font-size:1.3rem;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+/* Cute "I Will Listen" Pop-up & Small Chatbot */
+.listen-dock{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:12px;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.listen-dock.ready{opacity:1;pointer-events:auto;transform:none}
+.listen-nudge{position:relative;max-width:270px;background:#fff;border:1.5px solid var(--pink-200);border-radius:20px 20px 6px 20px;padding:13px 34px 13px 16px;box-shadow:0 14px 36px rgba(232,68,127,.22);color:var(--ink);font-size:.9rem;line-height:1.45;font-weight:600;cursor:pointer;opacity:0;transform:translateY(10px) scale(.95);pointer-events:none;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.3,1)}
+.listen-nudge.show{opacity:1;transform:none;pointer-events:auto}
+.listen-nudge span{display:block;font-size:.78rem;color:var(--pink-500);font-weight:700;margin-top:3px}
+.nudge-close{position:absolute;top:7px;right:9px;width:22px;height:22px;border:none;background:transparent;color:var(--ink-soft);font-size:1rem;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.nudge-close:hover{background:var(--pink-100)}
+.listen-fab{display:inline-flex;align-items:center;gap:9px;border:none;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,var(--pink-500),var(--pink-600));color:#fff;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(232,68,127,.36);transition:transform .25s ease,box-shadow .25s ease}
+.listen-fab:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 16px 34px rgba(232,68,127,.44)}
+.listen-fab .fab-pulse{display:inline-block;animation:beat 1.6s ease-in-out infinite}
+.listen-box{width:min(360px,calc(100vw - 28px));max-height:min(510px,calc(100vh - 96px));background:#fff;border:1.5px solid var(--pink-200);border-radius:24px;box-shadow:0 24px 60px rgba(92,33,54,.24);display:none;flex-direction:column;overflow:hidden}
+.listen-box.open{display:flex;animation:popUp .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes popUp{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+.listen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#fff0f6,#ffe2ee);border-bottom:1px solid var(--pink-100)}
+.listen-head-title{font-family:'Dancing Script',cursive;font-size:1.4rem;font-weight:700;color:var(--pink-600);margin:0;line-height:1.1}
+.listen-head-sub{margin:2px 0 0;font-size:.76rem;color:var(--ink-soft);font-weight:600}
+.listen-close{width:30px;height:30px;border-radius:50%;border:none;background:#fff;color:var(--pink-600);font-size:1.1rem;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(232,68,127,.16)}
+.listen-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fffafd}
+.msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:.88rem;line-height:1.5;font-weight:500;word-wrap:break-word}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--pink-100);color:var(--ink);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--pink-500),var(--pink-600));color:#fff;border-bottom-right-radius:4px}
+.listen-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 4px;background:#fffafd;border-top:1px solid var(--pink-50)}
+.chip{border:1px solid var(--pink-200);background:#fff;color:var(--pink-600);font-family:inherit;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .2s,transform .15s}
+.chip:hover{background:var(--pink-100);transform:translateY(-1px)}
+.listen-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--pink-100);background:#fff}
+.listen-form input{flex:1;border:1px solid var(--pink-200);border-radius:999px;padding:9px 14px;font-family:inherit;font-size:.88rem;color:var(--ink);outline:none;background:var(--pink-50)}
+.listen-form input:focus{border-color:var(--pink-500);background:#fff}
+.listen-form button{border:none;border-radius:999px;padding:9px 15px;background:var(--pink-500);color:#fff;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.listen-form button:hover{background:var(--pink-600)}
+.listen-share{display:none;gap:8px;padding:8px 12px 12px;background:#fff;border-top:1px dashed var(--pink-100);flex-wrap:wrap}
+.listen-share.show{display:flex}
+.share-btn{flex:1;min-width:120px;border:1px solid var(--pink-200);background:var(--pink-50);color:var(--pink-600);font-family:inherit;font-size:.78rem;font-weight:700;padding:8px 10px;border-radius:12px;cursor:pointer;text-align:center;text-decoration:none}
+.share-btn.primary{background:linear-gradient(135deg,#ff7aa8,#e8447f);color:#fff;border-color:transparent}
+.share-status{width:100%;text-align:center;font-size:.74rem;color:var(--ink-soft);font-weight:600;margin:2px 0 0}
+
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.3,1)}
 .reveal.in{opacity:1;transform:none}
 .gallery .polaroid:nth-child(4n+1){--r:-2.4deg}
 .gallery .polaroid:nth-child(4n+2){--r:2.1deg}
 .gallery .polaroid:nth-child(4n+3){--r:-1.2deg}
 .gallery .polaroid:nth-child(4n+4){--r:2.5deg}
-@media(max-width:560px){.section{padding:64px 18px}.balloon{width:126px;height:158px}.gallery{gap:26px 18px}.polaroid{padding:10px 10px 12px}.poem-body{line-height:1.95}}
+@media(max-width:560px){.section{padding:64px 18px}.balloon{width:126px;height:158px}.gallery{gap:26px 18px}.polaroid{padding:10px 10px 12px}.listen-dock{right:14px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -123,29 +161,29 @@ body.locked{overflow:hidden}
     <div class="pop-text" id="popText">
       <p class="pop-eyebrow">🎈 pop!</p>
       <h2>You are the <em>best part</em><br>of my 2026</h2>
-      <p class="pop-sub">…and honestly, the best part of my whole life. All time. Always. ❤️</p>
+      <p class="pop-sub">…and honestly, the best thing that ever happened to me. Always. ❤️</p>
     </div>
   </div>
 </div>
 <div class="hearts-layer" id="siteHearts"></div>
 <main id="site">
   <section class="hero">
-    <p class="eyebrow">2026 · Our Little Story</p>
+    <p class="eyebrow">2026 · Our Kashmir &amp; Mountain Story</p>
     <h1>You are the <span>best part</span><br>of my 2026</h1>
-    <p class="hero-sub">And the best part of my life — all time, every time. Every memory here is just a tiny piece of how much you mean to me. 💗</p>
+    <p class="hero-sub">Every single photo here is a piece of our Kashmir memories and the life we shared. Before this year ends, I wanted you to see how deeply you mean to me. 💗</p>
     <div class="hero-heart">💖</div>
     <div class="scroll-cue">scroll for our memories ↓</div>
   </section>
   <section class="section" id="memories">
     <h2 class="sec-title reveal">Our Kashmir Memories · 2026</h2>
-    <p class="sec-sub reveal">ये सारे फोटोज़ कितने प्यारे हैं — हमारी कश्मीर और पहाड़ों की पुरानी यादें। Tap any photo to open it full-screen. 💗</p>
+    <p class="sec-sub reveal">All of these photos are so close to my heart — our old Kashmir and mountain memories. Tap any photo to open it full-screen. 💗</p>
     <div class="gallery">
       <figure class="polaroid reveal"><div class="photo"><img src="media/01-autumn-tree.jpg" alt="Golden sunlight by the tree" loading="lazy"></div><figcaption>Golden light &amp; quiet smiles 🍂</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/02-grass-flower.jpg" alt="Resting in your lap on the grass" loading="lazy"></div><figcaption>Tiny flower, safest lap 🌼</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/03-goofy-glasses.jpg" alt="Cute goofy expression" loading="lazy"></div><figcaption>Your cutest funny faces 🤓</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/04-pine-forest-selfie.jpg" alt="Selfie in the pine forest" loading="lazy"></div><figcaption>Us under the tall pines 🌲</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/05-pahalgam-mountains.jpg" alt="Pahalgam mountains view" loading="lazy"></div><figcaption>Pahalgam peaks &amp; your silhouette 🏔️</figcaption></figure>
-      <figure class="polaroid reveal"><div class="photo"><img src="media/06-mustard-fields.jpg" alt="Standing in yellow mustard fields" loading="lazy"></div><figcaption>Sunlit sarson &amp; a flower in your hair 🌻</figcaption></figure>
+      <figure class="polaroid reveal"><div class="photo"><img src="media/06-mustard-fields.jpg" alt="Standing in yellow mustard fields" loading="lazy"></div><figcaption>Sunlit mustard fields &amp; a flower in your hair 🌻</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/07-sleepy-blanket.jpg" alt="Sleeping peacefully in a cozy blanket" loading="lazy"></div><figcaption>Peaceful naps in your blanket 🧸</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/08-turquoise-lake.jpg" alt="Together by the turquoise mountain lake" loading="lazy"></div><figcaption>By the endless blue water 💙</figcaption></figure>
       <figure class="polaroid reveal"><div class="photo"><img src="media/09-starry-night.jpg" alt="Under a starry sky and mountains" loading="lazy"></div><figcaption>Under a million mountain stars ✨</figcaption></figure>
@@ -160,59 +198,41 @@ body.locked{overflow:hidden}
   <section class="section" id="poem">
     <div class="poem-wrap">
       <article class="poem-card reveal">
-        <p class="poem-kicker">ये सारे पल तुम्हारे हैं, मेरे हैं</p>
-        <h2 class="poem-title">हर तस्वीर में तुम, हर सफ़र में हम</h2>
+        <p class="poem-kicker">These moments are yours, these moments are mine</p>
+        <h2 class="poem-title">Every Frame of Us</h2>
         <div class="poem-body">
           <p class="poem-stanza">
-            सुनहरी धूप में, पेड़ों की छांव तले,<br>
-            चश्मे के पीछे से जब तुम मुस्कुराती हो,<br>
-            ठहर सा जाता है सारा ज़माना वहीं,<br>
-            जब हवा में ज़ुल्फ़ें यूँ ही लहराती हो।
+            Beneath golden branches where autumn light falls,<br>
+            You smile through your glasses and quiet the world,<br>
+            Or sit on green grass with a tiny white bloom,<br>
+            While all of my worries sit gently unfurled.
           </p>
           <p class="poem-stanza">
-            कभी हरी घास पर नन्हा सा फूल लिए,<br>
-            मेरा सिर गोद में रखकर हँसाती हो,<br>
-            तो कभी मासूम सी हैरानी के बहाने,<br>
-            वो प्यारे-प्यारे से मुँह बनाती हो।
+            Your funny expressions, your sudden surprise,<br>
+            And standing in oceans of bright yellow gold,<br>
+            A flower tucked softly beside your dark hair —<br>
+            A beauty too simple and pure to be told.
           </p>
           <p class="poem-stanza">
-            सरसों के पीले समंदर में खड़ी हो जब,<br>
-            कान के पीछे वो छोटा सा फूल सजाए,<br>
-            लगता है वादियों ने भी रंग चुराया है,<br>
-            बस तेरी सादगी पर ही दिल अटक जाए।
+            Past Pahalgam valleys and snow-dusted peaks,<br>
+            Through tall quiet pines and beside glacial blue,<br>
+            Even mountains look smaller, and waters look pale,<br>
+            Whenever I’m walking that trail next to you.
           </p>
           <p class="poem-stanza">
-            पहलगाम की बर्फ़ीली चोटियों के सामने,<br>
-            देवदार के घने जंगलों के बीच कहीं,<br>
-            नीली झीलों का पानी भी फीका लगे,<br>
-            जब हाथ में हाथ हो और तू मेरे पास यहीं।
+            That bike on the high road, the wind in our ears,<br>
+            Your laugh in the mirror as goats crossed the lane,<br>
+            Two scarves tied in yellow in silent warm prayer,<br>
+            To keep us together through sunshine and rain.
           </p>
           <p class="poem-stanza">
-            पहाड़ों की सड़क पर बाइक की वो रफ़्तार,<br>
-            शीशे में दिखती तेरी हँसी और बकरियों का रेला,<br>
-            मस्ती, हवा, और वो बेफ़िक्र सा साथ हमारा,<br>
-            हर मोड़ पर बनता गया यादों का मेला।
-          </p>
-          <p class="poem-stanza">
-            गुरुद्वारे में पीला रुमाल सिर पर बांधे,<br>
-            माँगा था रब से बस यही साथ हमेशा,<br>
-            और तारों से सजे उस आसमान के नीचे,<br>
-            तू खड़ी थी जैसे रात का सबसे प्यारा संदेसा।
-          </p>
-          <p class="poem-stanza">
-            सफ़र की थकान के बाद कोहरे की चादर में,<br>
-            पत्थर की दीवार पर जब साथ बैठे थे हम,<br>
-            ख़ामोशी ने भी कह दीं वो सारी बातें,<br>
-            जो लफ़्ज़ों में न सिमट सकीं कभी, न कम।
-          </p>
-          <p class="poem-stanza">
-            और जब सुकून से कंबल में लिपटी सोती हो तुम,<br>
-            लगता है सारी दुनिया की शांति यहीं सो गई,<br>
-            ये तस्वीरें सिर्फ़ काग़ज़ या स्क्रीन के टुकड़े नहीं,<br>
-            ये वो ज़िंदगी है जो तुझसे मिलकर मेरी हो गई।
+            Under night skies stitched softly with millions of stars,<br>
+            Or wrapped in the mist on an old wall of stone,<br>
+            Even curled in your blanket, asleep in the calm,<br>
+            You became the one place that my heart calls its own.
           </p>
         </div>
-        <p class="poem-sign">ये सारे पल तुम्हारे हैं, ये सारे पल मेरे हैं — हमेशा के लिए ❤️‍🩹</p>
+        <p class="poem-sign">All these photos are yours, all these memories are ours — forever ❤️‍🩹</p>
       </article>
     </div>
   </section>
@@ -228,14 +248,14 @@ body.locked{overflow:hidden}
       <div class="card reveal"><span class="emoji">💌</span><h3>Your “we”</h3><p>Every plan sounds better when it starts with “we”. 2026… and every year after that.</p></div>
     </div>
   </section>
-  <section class="section">
+  <section class="section" id="letter">
     <div class="letter-wrap"><div class="letter reveal">
       <p class="script">My favourite soul,</p>
-      <p>Look at all these photos — हर एक तस्वीर कितनी प्यारी है। ये हमारी कश्मीर की वो पुरानी यादें हैं जो आज भी दिल को उतना ही सुकून देती हैं। सच कहूँ तो मेरे पास शब्द ही नहीं हैं यह बताने के लिए कि हमारे बीच क्या चल रहा है, हम साथ में कितने अच्छे हैं, और तुम मेरी ज़िंदगी में क्या मायने रखती हो।</p>
-      <p>यह साल 2026 जो अब जा रहा है — इसमें कितना कुछ अच्छा हुआ या क्या बुरा हुआ, I honestly have no idea. All I know is that <strong>you are the best thing that ever happened to me in 2026</strong>, making it my best year ever — and I truly hope it felt just as special for you too. So before this year ends, एक बार दिल से gratitude तो बनता है — यह बताने के लिए कि मैं तुमसे कितना प्यार करता हूँ, कितना ज़्यादा।</p>
-      <p>Please always stay that same great, beautiful soul that you are with me — not just out of love, but because you genuinely <em>understand</em> me. मैं क्या करता हूँ, क्या नहीं करता, मेरी हर बचकानी हरकत को माफ़ करके, मुझे समझ के, फिर भी मेरे साथ रहती हो। मुझे पता है मैं बहुत गलतियाँ करता हूँ, और यह तुम्हें भी पता है — मैं सब कुछ एक साथ नहीं सीख सकता।</p>
-      <p>हमारे बीच लड़ाई होती है, और सच कहूँ तो यही बात सबसे अच्छी है, है ना? यही तो मैटर करता है — अगर लड़ाई हो रही है, रूठना-मनाना हो रहा है, तो इसका मतलब है हमारे बीच सब कुछ ज़िंदा है, हम दोनों एक-दूसरे के लिए मायने रखते हैं।</p>
-      <p>तहे दिल से मेरे पास तुम्हें बताने के लिए अभी बहुत कुछ है। चाहे जैसी भी बातें हों, बस एक-दूसरे के साथ मिल-जुल कर काम करना है, एक-दूसरे को थामे रखना है। बहुत कुछ कहना होता है तुमसे… <em>and I really hope everything works out beautifully for us.</em></p>
+      <p>Look at all these photos — every single one is so lovely. They are our old memories from Kashmir and the mountains, and honestly, I don't even have the words to describe what we have between us, how good we are together, and how much you mean to me.</p>
+      <p>As 2026 comes to an end — whatever good or bad happened this year, I honestly have no idea — <strong>you are the best thing that ever happened to me in 2026</strong>, making this the best year of my life. And I truly hope this year felt just as special for you too. So before it ends, a heartfelt thank you and gratitude is long overdue, just to tell you how much I love you — so, so much.</p>
+      <p>Please always be that same wonderful, great soul that you are with me — not only out of love, but because you truly <em>understand</em> me. Through whatever I do and whatever I don't, you forgive my childish mistakes, understand my heart, and stay right there with me. I know I make a lot of mistakes, and you know that too — I can't learn everything all at once.</p>
+      <p>We fight sometimes, and honestly, that's actually the good part, isn't it? Because that's what really matters — the fact that we argue, care, and find our way back to each other. Having that between us means we are real, and we matter to each other.</p>
+      <p>From the bottom of my heart, there is still so much I want to share with you. Whatever happens, we just have to work through things together, hand in hand. I always have so much to tell you… <em>and I truly hope everything falls into place for us.</em></p>
       <p class="sign">— always &amp; forever yours 💗</p>
     </div></div>
   </section>
@@ -248,7 +268,48 @@ body.locked{overflow:hidden}
     <p class="lightbox-caption" id="lightboxCap"></p>
   </div>
 </div>
+
+<!-- Cute "I will listen" pop-up & small feelings chat -->
+<div class="listen-dock" id="listenDock" aria-live="polite">
+  <div class="listen-nudge" id="listenNudge" role="button" tabindex="0">
+    <button class="nudge-close" id="nudgeClose" aria-label="Dismiss message">&times;</button>
+    Want to say something? I will listen. 🤍
+    <span>Tap here to write anything on your heart</span>
+  </div>
+  <div class="listen-box" id="listenBox" role="dialog" aria-label="Share your feelings">
+    <div class="listen-head">
+      <div>
+        <h3 class="listen-head-title">I will listen 🤍</h3>
+        <p class="listen-head-sub">Say anything — I'm right here for you</p>
+      </div>
+      <button class="listen-close" id="listenClose" aria-label="Minimize chat">&times;</button>
+    </div>
+    <div class="listen-msgs" id="listenMsgs"></div>
+    <div class="listen-chips" id="listenChips">
+      <button type="button" class="chip" data-text="I smiled reading this 🥰">I smiled reading this 🥰</button>
+      <button type="button" class="chip" data-text="I miss you too 🤍">I miss you too 🤍</button>
+      <button type="button" class="chip" data-text="I want to tell you something...">Tell you something...</button>
+      <button type="button" class="chip" data-text="Let's talk tonight 💬">Let's talk tonight 💬</button>
+    </div>
+    <form class="listen-form" id="listenForm">
+      <input type="text" id="listenInput" placeholder="Write what you're feeling..." autocomplete="off" maxlength="1000" />
+      <button type="submit">Send</button>
+    </form>
+    <div class="listen-share" id="listenShare">
+      <a class="share-btn primary" id="shareWa" href="#" target="_blank" rel="noopener">Send to me on WhatsApp 💬</a>
+      <button type="button" class="share-btn" id="shareCopy">Copy my words 📋</button>
+      <p class="share-status" id="shareStatus">Tap WhatsApp or Copy so I can read what you wrote 💌</p>
+    </div>
+  </div>
+  <button class="listen-fab" id="listenFab" type="button" aria-label="Open message box">
+    <span class="fab-pulse">💌</span> Want to say something?
+  </button>
+</div>
+
 <script>
+// Optional: paste a Formspree / Web3Forms endpoint here if you ever want silent auto-email delivery too.
+const DELIVERY_ENDPOINT = '';
+
 const HEART_CHARS=['❤','♥','💗','✿','❥','💕'];
 const HEART_COLORS=['#ffc9dc','#ffb3d1','#ff8ab8','#ffd9e7','#ffa3c8'];
 function spawnFloatingHearts(container,count){
@@ -265,6 +326,7 @@ spawnFloatingHearts(document.getElementById('stageHearts'),18);
 spawnFloatingHearts(document.getElementById('siteHearts'),22);
 const stage=document.getElementById('balloonStage'),balloonWrap=document.getElementById('balloonWrap');
 const balloon=document.getElementById('balloon'),popText=document.getElementById('popText'),site=document.getElementById('site');
+const listenDock=document.getElementById('listenDock'),listenNudge=document.getElementById('listenNudge');
 let popped=false;
 balloonWrap.addEventListener('click',popBalloon);
 balloonWrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();popBalloon()}});
@@ -274,7 +336,7 @@ function popBalloon(){
   balloon.classList.add('boom');burst(cx,cy);if(navigator.vibrate)navigator.vibrate(60);
   setTimeout(()=>{balloonWrap.classList.add('hide');setTimeout(()=>{balloonWrap.style.display='none'},220);popText.classList.add('show')},190);
   setTimeout(()=>{stage.classList.add('gone');site.classList.add('show')},2700);
-  setTimeout(()=>{stage.style.display='none';document.body.classList.remove('locked');startReveal()},3600);
+  setTimeout(()=>{stage.style.display='none';document.body.classList.remove('locked');startReveal();initListenPopup()},3600);
 }
 function burst(cx,cy){
   const heartPool=['❤','💖','💕','💗','✨','🌸','♥','🎉'],dotPool=['#ff5c9d','#ffb3d1','#ffd3e4','#e8447f','#ffffff','#ff8ab8'];
@@ -297,8 +359,8 @@ function startReveal(){
   const io=new IntersectionObserver(entries=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){const el=entry.target,delay=Math.min(i*90,420);el.style.transitionDelay=delay+'ms';el.classList.add('in');io.unobserve(el)}})},{threshold:.14,rootMargin:'0px 0px -60px 0px'});
   items.forEach(el=>io.observe(el));
 }
-document.addEventListener('click',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#balloonWrap,#lightbox,.video-frame'))return;spawnTapHeart(e.clientX,e.clientY)});
-document.addEventListener('touchstart',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#lightbox,.video-frame'))return;const t=e.touches[0];if(t)spawnTapHeart(t.clientX,t.clientY)},{passive:true});
+document.addEventListener('click',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#balloonWrap,#lightbox,.video-frame,#listenDock'))return;spawnTapHeart(e.clientX,e.clientY)});
+document.addEventListener('touchstart',e=>{if(!site.classList.contains('show'))return;if(e.target.closest('#lightbox,.video-frame,#listenDock'))return;const t=e.touches[0];if(t)spawnTapHeart(t.clientX,t.clientY)},{passive:true});
 function spawnTapHeart(x,y){
   const h=document.createElement('div');h.className='tap-heart';h.textContent=['❤','💗','💕','♥'][Math.floor(Math.random()*4)];
   h.style.left=x+'px';h.style.top=y+'px';h.style.fontSize=(16+Math.random()*12)+'px';document.body.appendChild(h);
@@ -322,6 +384,107 @@ function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute
 lightboxClose.addEventListener('click',closeLightbox);
 lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('open'))closeLightbox()});
+
+/* Cute "I will listen" chatbot logic */
+const STORAGE_KEY='love2026_her_notes';
+const listenBox=document.getElementById('listenBox'),listenFab=document.getElementById('listenFab');
+const listenClose=document.getElementById('listenClose'),nudgeClose=document.getElementById('nudgeClose');
+const listenMsgs=document.getElementById('listenMsgs'),listenForm=document.getElementById('listenForm'),listenInput=document.getElementById('listenInput');
+const listenShare=document.getElementById('listenShare'),shareWa=document.getElementById('shareWa'),shareCopy=document.getElementById('shareCopy'),shareStatus=document.getElementById('shareStatus');
+let nudgeDismissed=false,nudgeTimer=null;
+
+const DEFAULT_THREAD=[{from:'bot',text:"Hey my favourite soul — if you want to say anything at all after reading this, write it right here. Happy, emotional, or honest… I will listen. 🤍"}];
+function loadThread(){
+  try{const raw=localStorage.getItem(STORAGE_KEY);const parsed=raw?JSON.parse(raw):null;return Array.isArray(parsed)&&parsed.length?parsed:DEFAULT_THREAD.slice()}
+  catch{return DEFAULT_THREAD.slice()}
+}
+let thread=loadThread();
+function saveThread(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(thread))}catch{}}
+function renderThread(){
+  listenMsgs.innerHTML='';
+  thread.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='msg '+(item.from==='me'?'me':'bot');
+    div.textContent=item.text;
+    listenMsgs.appendChild(div);
+  });
+  listenMsgs.scrollTop=listenMsgs.scrollHeight;
+  const herNotes=thread.filter(m=>m.from==='me').map(m=>m.text);
+  if(herNotes.length){
+    listenShare.classList.add('show');
+    const combined="After reading our 2026 page, here's what I wanted to say:\n\n"+herNotes.map(n=>'• '+n).join('\n');
+    shareWa.href='https://wa.me/?text='+encodeURIComponent(combined);
+  }else{
+    listenShare.classList.remove('show');
+  }
+}
+function pickEmpatheticReply(text){
+  const t=text.toLowerCase();
+  if(/upset|angry|mad|hurt|cry|sad|tired|annoyed|fight/.test(t))return"Thank you for being honest with me instead of holding it inside. I hear you, and we'll work through it gently together. 🤍";
+  if(/miss|love|smile|cute|sweet|happy|best|kashmir|thank/.test(t))return"Reading that just made my whole heart melt. Every single memory with you means the world to me too. 💗";
+  if(/sorry|mistake|forgive|talk|call|tonight/.test(t))return"You never have to hesitate with me — I'm always ready to listen and talk things out with you. 🫶";
+  return"I read every single word, and I'm so glad you shared this with me. Tap WhatsApp or Copy below so it reaches me directly too. 💌";
+}
+async function sendUserNote(text){
+  const clean=text.trim();
+  if(!clean)return;
+  thread.push({from:'me',text:clean});
+  saveThread();
+  renderThread();
+  listenInput.value='';
+  if(DELIVERY_ENDPOINT){
+    try{await fetch(DELIVERY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message:clean,sentAt:new Date().toISOString()})})}catch{}
+  }
+  setTimeout(()=>{
+    thread.push({from:'bot',text:pickEmpatheticReply(clean)});
+    saveThread();
+    renderThread();
+  },480);
+}
+function openChat(){
+  listenNudge.classList.remove('show');
+  listenBox.classList.add('open');
+  listenFab.style.display='none';
+  renderThread();
+  setTimeout(()=>listenInput.focus(),150);
+}
+function closeChat(){
+  listenBox.classList.remove('open');
+  listenFab.style.display='inline-flex';
+}
+function initListenPopup(){
+  listenDock.classList.add('ready');
+  renderThread();
+  const showNudge=()=>{if(!nudgeDismissed&&!listenBox.classList.contains('open'))listenNudge.classList.add('show')};
+  nudgeTimer=setTimeout(showNudge,9000);
+  const letterEl=document.getElementById('letter');
+  if(letterEl&&'IntersectionObserver'in window){
+    const obs=new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting){clearTimeout(nudgeTimer);setTimeout(showNudge,1200);obs.disconnect()}
+    },{threshold:.35});
+    obs.observe(letterEl);
+  }
+}
+listenFab.addEventListener('click',openChat);
+listenNudge.addEventListener('click',e=>{if(e.target.closest('#nudgeClose'))return;openChat()});
+listenNudge.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat()}});
+nudgeClose.addEventListener('click',e=>{e.stopPropagation();nudgeDismissed=true;listenNudge.classList.remove('show')});
+listenClose.addEventListener('click',closeChat);
+listenForm.addEventListener('submit',e=>{e.preventDefault();sendUserNote(listenInput.value)});
+document.getElementById('listenChips').addEventListener('click',e=>{
+  const chip=e.target.closest('.chip');
+  if(!chip)return;
+  const txt=chip.dataset.text||'';
+  if(txt.endsWith('...')){listenInput.value=txt.replace(/\.\.\.$/,' ');listenInput.focus()}
+  else{sendUserNote(txt)}
+});
+shareCopy.addEventListener('click',async()=>{
+  const herNotes=thread.filter(m=>m.from==='me').map(m=>m.text);
+  if(!herNotes.length)return;
+  const text=herNotes.map(n=>'• '+n).join('\n');
+  try{await navigator.clipboard.writeText(text);shareStatus.textContent='Copied! Paste and send it to me anytime 💗'}
+  catch{shareStatus.textContent='Select your message above to copy it 💗'}
+});
 </script>
 </body>
 </html>
